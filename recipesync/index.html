@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RecipeSync</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #555555;
+      --border: #e2e2e2;
+      --accent: #0f62fe;
+      --card: #f7f8fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111317;
+        --fg: #eceef2;
+        --muted: #a1a7b3;
+        --border: #2a2f3a;
+        --accent: #6ea8fe;
+        --card: #1a1e26;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .summary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--card);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy — RecipeSync</h1>
+      <div class="meta">
+        App: <strong>RecipeSync</strong> (<code>com.vividtian.recipesync</code>) &middot; Developer: VividTian &middot; Last updated: December 2, 2026
+      </div>
+    </header>
+
+    <div class="summary">
+      <strong>Local-First Privacy:</strong> RecipeSync is designed to work locally on your device. We do not require user accounts, do not collect personal data on our servers, and do not include advertising SDKs, behavioral analytics, or background tracking.
+    </div>
+
+    <h2>1. Data Stored Locally on Your Device Only</h2>
+    <ul>
+      <li><strong>Recipes, Profiles &amp; Camera Backups:</strong> Your film simulation recipes, saved camera profiles, thumbnails imported from photos, and automatic pre-push <code>.DAT</code> rollback backups are stored solely in app-private storage on your device.</li>
+      <li><strong>Remembered Cameras:</strong> Connected camera model, firmware version, nickname, and (for Bluetooth LE reconnection) paired Bluetooth address are stored locally on your device and can be deleted at any time from the Camera picker.</li>
+      <li><strong>No Geotag, Location, or Clock Writes:</strong> The app's USB PTP and Bluetooth write firewalls strictly forbid reading or writing camera GPS/geotag data or modifying camera clock settings.</li>
+    </ul>
+
+    <h2>2. Permissions &amp; Why They Are Requested</h2>
+    <ul>
+      <li><strong>Bluetooth (<code>BLUETOOTH_SCAN</code> with <code>neverForLocation</code>, <code>BLUETOOTH_CONNECT</code>; Android 11 and below <code>ACCESS_FINE_LOCATION</code>):</strong> Used strictly to discover, pair with, and transfer <code>.DAT</code> settings backups with compatible cameras over Bluetooth LE. Physical GPS location is never accessed, stored, or transmitted.</li>
+      <li><strong>USB Host (<code>USB_DEVICE_ATTACHED</code>):</strong> Used only when you connect a compatible camera over USB-C in <code>USB RAW CONV. / BACKUP RESTORE</code> mode.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Optional status and progress notifications during camera transfers.</li>
+      <li><strong>Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used only when you browse or refresh public recipe catalogs (such as Fuji X Weekly) or fetch signed Camera Pack JSON updates over HTTPS. No camera serial numbers, MAC addresses, device identifiers, or personal information are sent in network requests.</li>
+    </ul>
+
+    <h2>3. Opt-In Diagnostics &amp; Local Crash Logs</h2>
+    <ul>
+      <li>Uncaught app errors are recorded locally into a privacy-scrubbed crash summary on your device.</li>
+      <li>Diagnostics are never uploaded automatically. They are only exported if you explicitly tap <strong>Export Diagnostics (Privacy-Scrubbed)</strong> in <strong>Profiles &amp; Safety</strong> and choose where to save or share the file via the Android system file picker.</li>
+      <li>Exported diagnostics automatically strip MAC addresses, GPS coordinates, serial numbers, and local user file paths, and never include camera <code>.DAT</code> binary backups.</li>
+    </ul>
+
+    <h2>4. Sharing Recipes by Link, QR Code, or .FP1 File</h2>
+    <ul>
+      <li>Recipe share links and QR codes encode only the public recipe settings (film simulation, tone, white balance, and notes). They never contain <code>.DAT</code> files, photo paths, or camera identifiers.</li>
+    </ul>
+
+    <h2>5. Third-Party Services &amp; Data Sharing</h2>
+    <ul>
+      <li>RecipeSync does not sell, rent, or share user data with third parties.</li>
+      <li>When you choose to browse external recipe feeds or open external links, standard HTTPS requests are made to those public websites without any personal or device identifiers attached by RecipeSync.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>RecipeSync does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction), as the app does not collect personal data from any user.</p>
+
+    <h2>7. Data Deletion &amp; Contact</h2>
+    <ul>
+      <li>Because all app data is stored locally on your device, you can delete all recipes, profiles, remembered cameras, and rollback snapshots at any time by clearing the app's storage in Android Settings or uninstalling the app.</li>
+      <li>If you have any questions about this Privacy Policy, please contact the developer at <a href="mailto:sangtian.rx@gmail.com">sangtian.rx@gmail.com</a>.</li>
+    </ul>
+
+    <footer>
+      RecipeSync is an unofficial companion app compatible with supported Fujifilm X-series cameras and is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation.
+    </footer>
+  </main>
+</body>
+</html>
