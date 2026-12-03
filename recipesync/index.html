@@ -93,53 +93,61 @@
     <header>
       <h1>Privacy Policy — RecipeSync</h1>
       <div class="meta">
-        App: <strong>RecipeSync</strong> (<code>com.vividtian.recipesync</code>) &middot; Developer: VividTian &middot; Last updated: December 2, 2026
+        App: <strong>RecipeSync</strong> (<code>com.vividtian.recipesync</code>) &middot; Developer: VividTian &middot; Last updated: December 3, 2026
       </div>
     </header>
 
     <div class="summary">
-      <strong>Local-First Privacy:</strong> RecipeSync is designed to work locally on your device. We do not require user accounts, do not collect personal data on our servers, and do not include advertising SDKs, behavioral analytics, or background tracking.
+      <strong>Local-First Privacy:</strong> RecipeSync is designed with strict local-first privacy. We do not operate user accounts, behavioral analytics, advertising SDKs, or background tracking. The app collects no required personal data; optional technical camera reports are sent only when explicitly initiated by you.
     </div>
 
     <h2>1. Data Stored Locally on Your Device Only</h2>
     <ul>
-      <li><strong>Recipes, Profiles &amp; Camera Backups:</strong> Your film simulation recipes, saved camera profiles, thumbnails imported from photos, and automatic pre-push <code>.DAT</code> rollback backups are stored solely in app-private storage on your device.</li>
-      <li><strong>Remembered Cameras:</strong> Connected camera model, firmware version, nickname, and (for Bluetooth LE reconnection) paired Bluetooth address are stored locally on your device and can be deleted at any time from the Camera picker.</li>
-      <li><strong>No Geotag, Location, or Clock Writes:</strong> The app's USB PTP and Bluetooth write firewalls strictly forbid reading or writing camera GPS/geotag data or modifying camera clock settings.</li>
+      <li><strong>Recipes, Profiles &amp; Camera Backups:</strong> Your film simulation recipes, saved camera profiles, thumbnails imported from photos, and automatic pre-push <code>.DAT</code> rollback backups are stored solely inside app-private storage (<code>filesDir</code> / SQLite) on your phone.</li>
+      <li><strong>Remembered Camera Switcher:</strong> Connected Fujifilm body model, firmware version, nickname, and (for Bluetooth LE reconnection) paired Bluetooth address are stored locally and can be removed at any time inside the Camera picker sheet.</li>
+      <li><strong>No Geotag, Location, or Time Writes:</strong> The app's USB PTP and Bluetooth write firewalls strictly forbid reading or writing camera GPS/geotag data or modifying system clock characteristics.</li>
     </ul>
 
     <h2>2. Permissions &amp; Why They Are Requested</h2>
     <ul>
-      <li><strong>Bluetooth (<code>BLUETOOTH_SCAN</code> with <code>neverForLocation</code>, <code>BLUETOOTH_CONNECT</code>; Android 11 and below <code>ACCESS_FINE_LOCATION</code>):</strong> Used strictly to discover, pair with, and transfer <code>.DAT</code> settings backups with compatible cameras over Bluetooth LE. Physical GPS location is never accessed, stored, or transmitted.</li>
+      <li><strong>Bluetooth (<code>BLUETOOTH_SCAN</code> with <code>neverForLocation</code>, <code>BLUETOOTH_CONNECT</code>; Android 11 and below <code>ACCESS_FINE_LOCATION</code>):</strong> Required before first use so the app can find and sync with your camera. Used strictly to discover, pair with, and exchange <code>.DAT</code> settings backups with your Fujifilm camera over Bluetooth LE. On Android 11 and older, Android requires the location permission for any Bluetooth scan; the app does not read your location. Physical location/GPS is never accessed or collected.</li>
       <li><strong>USB Host (<code>USB_DEVICE_ATTACHED</code>):</strong> Used only when you connect a compatible camera over USB-C in <code>USB RAW CONV. / BACKUP RESTORE</code> mode.</li>
       <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Optional status and progress notifications during camera transfers.</li>
-      <li><strong>Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used only when you browse or refresh public recipe catalogs (such as Fuji X Weekly) or fetch signed Camera Pack JSON updates over HTTPS. No camera serial numbers, MAC addresses, device identifiers, or personal information are sent in network requests.</li>
+      <li><strong>Internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used for (a) browsing/refreshing public Fuji X Weekly recipe catalogs, (b) fetching signed Camera Pack JSON updates over HTTPS (the request names the camera model and firmware version so the right pack is downloaded), and (c) the optional, user-initiated reports described in Section 3. No camera serial numbers, MAC addresses, device identifiers, locations, or personal identifiers are included in HTTP requests.</li>
     </ul>
 
-    <h2>3. Opt-In Diagnostics &amp; Local Crash Logs</h2>
+    <h2>3. Optional Data You Can Choose to Send</h2>
+    <p>RecipeSync sends nothing to our servers unless you explicitly choose one of the options below. Data is transmitted over HTTPS to our backend, hosted by Supabase (<code>supabase.com</code>), which acts as our service provider. Like any web server, it receives your IP address as part of the connection; we do not store IP addresses with your reports, and the backend keeps only a one-way hashed key in a rate-limit log used to prevent abuse.</p>
     <ul>
-      <li>Uncaught app errors are recorded locally into a privacy-scrubbed crash summary on your device.</li>
-      <li>Diagnostics are never uploaded automatically. They are only exported if you explicitly tap <strong>Export Diagnostics (Privacy-Scrubbed)</strong> in <strong>Profiles &amp; Safety</strong> and choose where to save or share the file via the Android system file picker.</li>
+      <li><strong>Report Model (unsupported cameras):</strong> When you connect a camera that has no verified Camera Pack and tap <strong>Report Model</strong>, the app sends: camera model name, firmware version, connection type (Bluetooth or USB-C), the size and 16-byte format header of the camera's settings file (<code>.DAT</code>), the list of camera setting codes the camera supports over USB, the app version, and a random contributor ID (a SHA-256 hash of a random value created on your phone, not derived from you or your device). We use this only to prioritize which camera models to support next.</li>
+      <li><strong>Calibration contribution (USB-C Auto-Calibration):</strong> If you run USB-C Auto-Calibration on an unsupported camera with <strong>Share anonymous offset JSON</strong> turned on, the app sends the structural results of the calibration (which setting changes which byte position in the settings file), the model, firmware, app version, file size and format header, checksum/diff verification results, and the random contributor ID. Payloads are scrubbed on your phone first and <strong>never</strong> include the raw <code>.DAT</code> binary, custom bank names (<code>0xD18D</code>), serial numbers, MAC addresses, GPS, or file paths.</li>
+      <li><strong>Report a Bug:</strong> Opens a Google Form in your browser. Anything you submit there is governed by Google's privacy policy.</li>
+      <li><strong>Your choices &amp; retention:</strong> You can reset the random contributor ID at any time in <strong>Profiles &amp; Safety &rarr; Reset Anonymous Contributor ID</strong>; later reports then cannot be linked to earlier ones. Reports are never linked to an account, name, or email address, and are kept only as long as needed to prioritize camera support and build/verify Camera Packs.</li>
+    </ul>
+
+    <h2>4. Opt-In Diagnostics &amp; Local Crash Logs</h2>
+    <ul>
+      <li>Uncaught exceptions are captured locally into a privacy-scrubbed JSON crash summary on your device and are only shared if you explicitly tap <strong>Export Diagnostics (Privacy-Scrubbed)</strong> in <strong>Profiles &amp; Safety</strong> and choose where to save or send the file via the Android system file picker.</li>
       <li>Exported diagnostics automatically strip MAC addresses, GPS coordinates, serial numbers, and local user file paths, and never include camera <code>.DAT</code> binary backups.</li>
     </ul>
 
-    <h2>4. Sharing Recipes by Link, QR Code, or .FP1 File</h2>
+    <h2>5. Sharing Recipes by Link, QR Code, or .FP1 File</h2>
     <ul>
-      <li>Recipe share links and QR codes encode only the public recipe settings (film simulation, tone, white balance, and notes). They never contain <code>.DAT</code> files, photo paths, or camera identifiers.</li>
+      <li>Recipe share URIs (<code>fujirecipesync://recipe/v1/...</code>) and QR codes encode only the public recipe settings (film simulation, tone, white balance, and notes). They never contain <code>.DAT</code> files, photo paths, or camera identifiers.</li>
     </ul>
 
-    <h2>5. Third-Party Services &amp; Data Sharing</h2>
+    <h2>6. Third-Party Services &amp; Data Sharing</h2>
     <ul>
-      <li>RecipeSync does not sell, rent, or share user data with third parties.</li>
-      <li>When you choose to browse external recipe feeds or open external links, standard HTTPS requests are made to those public websites without any personal or device identifiers attached by RecipeSync.</li>
+      <li>RecipeSync does not sell or rent user data, and contains no advertising or third-party analytics SDKs.</li>
+      <li>Optional model/calibration reports use Supabase (<code>supabase.com</code>) solely as infrastructure to store anonymous camera compatibility metadata. Opening external links (such as Fuji X Weekly or the Report a Bug Google Form) makes standard web requests directly to those third-party sites.</li>
     </ul>
 
-    <h2>6. Children's Privacy</h2>
-    <p>RecipeSync does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction), as the app does not collect personal data from any user.</p>
+    <h2>7. Children's Privacy</h2>
+    <p>RecipeSync does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction), as the app does not maintain user accounts or collect personal identifiers.</p>
 
-    <h2>7. Data Deletion &amp; Contact</h2>
+    <h2>8. Data Deletion &amp; Contact</h2>
     <ul>
-      <li>Because all app data is stored locally on your device, you can delete all recipes, profiles, remembered cameras, and rollback snapshots at any time by clearing the app's storage in Android Settings or uninstalling the app.</li>
+      <li>Because recipes, profiles, remembered cameras, and rollback snapshots are stored locally on your device, you can delete them at any time by clearing the app's storage in Android Settings or uninstalling the app. Anonymous compatibility reports cannot be traced back to an individual user, though you may rotate your local contributor ID at any time.</li>
       <li>If you have any questions about this Privacy Policy, please contact the developer at <a href="mailto:sangtian.rx@gmail.com">sangtian.rx@gmail.com</a>.</li>
     </ul>
 
